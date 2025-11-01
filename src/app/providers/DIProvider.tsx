@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { container } from "@/src/di/container";
 import { TOKENS } from "@/src/di/tokens";
 import { MockStationRepository } from "@/src/infrastructure/repositories/MockStationRepository";
@@ -10,20 +10,13 @@ interface DIProviderProps {
   readonly children: ReactNode;
 }
 
+// Register dependencies immediately when module loads
+container.register(TOKENS.StationRepository, MockStationRepository);
+container.register(TOKENS.WalletRepository, MockWalletRepository);
+container.register(TOKENS.ProfileRepository, MockProfileRepository);
+container.register(TOKENS.Logger, ConsoleLogger);
+
 export function DIProvider({ children }: DIProviderProps) {
-  useEffect(() => {
-    // Register all dependencies
-    container.register(TOKENS.StationRepository, MockStationRepository);
-    container.register(TOKENS.WalletRepository, MockWalletRepository);
-    container.register(TOKENS.ProfileRepository, MockProfileRepository);
-    container.register(TOKENS.Logger, ConsoleLogger);
-
-    // Cleanup on unmount (mostly for testing/hot reload)
-    return () => {
-      container.clear();
-    };
-  }, []);
-
   return <>{children}</>;
 }
 
