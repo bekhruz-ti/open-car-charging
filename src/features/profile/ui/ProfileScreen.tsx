@@ -58,10 +58,10 @@ export function ProfileScreen() {
         {/* Profile Card */}
         <View className="px-6 mb-6">
           <Card>
-            <CardContent className="py-6 gap-4">
+            <CardContent className="py-6">
               {/* User Info */}
-              <View className="flex-row items-center gap-4">
-                <View className="w-16 h-16 rounded-full bg-primary/10 items-center justify-center">
+              <View className="flex-row items-center mb-4">
+                <View className="w-16 h-16 rounded-full bg-primary/10 items-center justify-center" style={{ marginRight: 16 }}>
                   <User size={32} color="#1DB954" />
                 </View>
                 <View className="flex-1">
@@ -70,11 +70,11 @@ export function ProfileScreen() {
                 </View>
               </View>
 
-              <Separator />
+              <Separator className="my-4" />
 
               {/* EV Model */}
-              <View className="flex-row items-center gap-3">
-                <View className="w-10 h-10 rounded-lg bg-primary/10 items-center justify-center">
+              <View className="flex-row items-center">
+                <View className="w-10 h-10 rounded-lg bg-primary/10 items-center justify-center" style={{ marginRight: 12 }}>
                   <Car size={20} color="#1DB954" />
                 </View>
                 <View className="flex-1">

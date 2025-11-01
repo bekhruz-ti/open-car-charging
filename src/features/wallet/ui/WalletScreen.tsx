@@ -92,9 +92,9 @@ export function WalletScreen() {
               </CardContent>
             </Card>
           ) : (
-            <View className="gap-3">
+            <View>
               {transactions.map((transaction) => (
-                <Card key={transaction.id}>
+                <Card key={transaction.id} className="mb-3">
                   <CardContent className="py-4">
                     <View className="flex-row justify-between items-center">
                       <View className="flex-1">

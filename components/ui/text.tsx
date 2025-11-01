@@ -76,11 +76,18 @@ function Text({
   }) {
   const textClass = React.useContext(TextClassContext);
   const Component = asChild ? Slot.Text : RNText;
+  const webOnlyProps = Platform.select({
+    web: {
+      role: variant ? ROLE[variant] : undefined,
+      ['aria-level']: variant ? ARIA_LEVEL[variant] : undefined,
+    },
+    default: {},
+  });
+
   return (
     <Component
       className={cn(textVariants({ variant }), textClass, className)}
-      role={variant ? ROLE[variant] : undefined}
-      aria-level={variant ? ARIA_LEVEL[variant] : undefined}
+      {...(webOnlyProps as Record<string, unknown>)}
       {...props}
     />
   );

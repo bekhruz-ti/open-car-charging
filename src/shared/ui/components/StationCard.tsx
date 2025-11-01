@@ -18,8 +18,8 @@ export function StationCard({ station, onPress }: StationCardProps) {
     <Pressable onPress={() => onPress?.(station)} disabled={!onPress}>
       <Card className="mb-3">
         <CardHeader className="pb-2">
-          <View className="flex-row items-center gap-2 mb-1">
-            <MapPin size={18} color="#6B7280" />
+          <View className="flex-row items-center mb-1">
+            <MapPin size={18} color="#6B7280" style={{ marginRight: 8 }} />
             <Text className="text-lg font-semibold flex-1">{station.name}</Text>
           </View>
           <Text className="text-sm text-muted-foreground">{station.address}</Text>
@@ -35,10 +35,10 @@ export function StationCard({ station, onPress }: StationCardProps) {
               className="px-3 py-1.5 rounded-full"
               style={{ backgroundColor: `${statusColor}20` }}
             >
-              <View className="flex-row items-center gap-1.5">
+              <View className="flex-row items-center">
                 <View
                   className="w-2 h-2 rounded-full"
-                  style={{ backgroundColor: statusColor }}
+                  style={{ backgroundColor: statusColor, marginRight: 6 }}
                 />
                 <Text className="font-semibold text-sm" style={{ color: statusColor }}>
                   {statusText}

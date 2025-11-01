@@ -75,7 +75,7 @@ export function MapScreen() {
         {/* Station List/Bottom Sheet */}
         <ScrollView
           className="max-h-[50%] bg-background"
-          contentContainerStyle={{ padding: 24, gap: 12 }}
+          contentContainerStyle={{ padding: 24 }}
         >
           <Text variant="h3" className="mb-2">
             Nearby Stations
@@ -86,7 +86,7 @@ export function MapScreen() {
             const statusText = station.status === "available" ? "Available" : "Busy";
 
             return (
-              <Card key={station.id}>
+              <Card key={station.id} className="mb-3">
                 <CardHeader className="pb-2">
                   <View className="flex-row items-start justify-between">
                     <View className="flex-1">
@@ -109,11 +109,11 @@ export function MapScreen() {
                   <Text className="text-xl font-bold text-primary mb-3">
                     {formatCurrency(station.pricePerKwh, "UZS")}/kWh
                   </Text>
-                  <View className="flex-row gap-2">
+                  <View className="flex-row">
                     <Button
                       variant="outline"
                       size="sm"
-                      className="flex-1"
+                      className="flex-1 mr-2"
                       onPress={() => handleNavigate(station)}
                     >
                       <Navigation size={16} color="#6B7280" />

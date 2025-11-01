@@ -61,8 +61,8 @@ export function StationsScreen() {
           </Text>
         </View>
 
-        <View className="px-6 pb-4 gap-3">
-          <View className="flex-row items-center gap-2 bg-secondary rounded-lg px-4 py-2">
+        <View className="px-6 pb-4">
+          <View className="flex-row items-center bg-secondary rounded-lg px-4 py-2 mb-3">
             <Search size={20} color="#6B7280" />
             <Input
               placeholder="Search stations..."
@@ -72,12 +72,12 @@ export function StationsScreen() {
             />
           </View>
 
-          <View className="flex-row gap-2">
+          <View className="flex-row">
             <Button
               variant={filterStatus !== "all" ? "default" : "outline"}
               size="sm"
               onPress={toggleFilter}
-              className="flex-row items-center gap-1.5"
+              className="flex-row items-center mr-2"
             >
               <Filter size={16} color={filterStatus !== "all" ? "white" : "#6B7280"} />
               <Text>
